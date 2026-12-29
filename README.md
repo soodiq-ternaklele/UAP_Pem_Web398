@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # FlipPlay — Demo Modul 6
 
 Aplikasi demo katalog konten **FlipPlay** yang terdiri dari REST API Laravel dengan autentikasi JWT dan frontend vanilla JavaScript (Vite). Pengguna dapat melihat katalog secara publik, sedangkan pengelolaan konten hanya dapat dilakukan oleh akun dengan role **creator** melalui Creator Studio.
@@ -209,3 +210,6 @@ Template tersedia di `frontend/.env.example`. File `.env` lokal tidak boleh di-c
 
 
 http://127.0.0.1:5173/creator-studio.html
+=======
+# UAP_Pemograman-Web-2024-398-
+>>>>>>> 57476f7069f9cca968717509adcb150e772d4c26
