@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Creator Studio FlipPlay — tambah, ubah, dan hapus konten." />
+    <title>Creator Studio — FlipPlay</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5c35'/%3E%3Cpath d='M25 18v28l23-14z' fill='%231b0c06'/%3E%3C/svg%3E" />
+  </head>
+  <body data-page="creator">
+    <a class="skip-link" href="#main">Lewati ke konten</a>
+
+    <div id="creator-gate" class="route-gate" aria-live="polite">
+      <div class="gate-box">
+        <span class="spinner" aria-hidden="true"></span>
+        <p>Memeriksa hak akses...</p>
+      </div>
+    </div>
+
+    <div id="creator-app" hidden>
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand" href="/index.html" aria-label="FlipPlay — beranda">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2Z"></path></svg>
+            </span>
+            <span class="brand-name">Flip<span>Play</span></span>
+          </a>
+
+          <nav class="main-nav" aria-label="Navigasi utama">
+            <a class="nav-link" href="/index.html" data-nav="home">Jelajahi</a>
+            <a class="nav-link hidden" href="/creator-studio.html" id="creator-studio-menu" data-nav="studio">Creator Studio</a>
+          </nav>
+
+          <div class="header-actions" id="header-actions"></div>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="header-actions">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="main" class="container studio-main">
+        <section class="studio-head" aria-labelledby="studio-title">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span>Creator Studio</p>
+            <h1 id="studio-title">Ruang <em>kreator.</em></h1>
+            <p class="studio-desc">
+              Tambah, ubah, dan hapus konten FlipPlay. Setiap perubahan langsung
+              tersimpan ke database melalui API dan tampil di halaman utama.
+            </p>
+          </div>
+          <dl class="studio-stats">
+            <div>
+              <dt>Total konten</dt>
+              <dd id="stat-total">—</dd>
+            </div>
+            <div>
+              <dt>Halaman</dt>
+              <dd id="stat-page">—</dd>
+            </div>
+            <div>
+              <dt>Akses</dt>
+              <dd class="stat-role">Creator</dd>
+            </div>
+          </dl>
+        </section>
+
+        <div class="studio-grid">
+          <section class="panel form-panel" aria-labelledby="form-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Form konten</p>
+                <h2 id="form-title">Tambah konten</h2>
+              </div>
+              <span class="mode-pill" id="form-mode">Baru</span>
+            </div>
+
+            <form id="content-form" novalidate enctype="multipart/form-data">
+              <div id="form-alert" class="alert form-alert" role="alert" hidden></div>
+
+              <div class="field">
+                <label for="title">Judul konten</label>
+                <input id="title" name="title" type="text" placeholder="Contoh: Senja di Ujung Kota" maxlength="255" autocomplete="off" />
+                <p class="field-error" id="error-title" aria-live="polite"></p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="type">Tipe konten</label>
+                  <input id="type" name="type" type="text" list="type-options" placeholder="Film, series..." maxlength="50" autocomplete="off" />
+                  <datalist id="type-options">
+                    <option value="movie">Film</option>
+                    <option value="video">Video</option>
+                    <option value="series">Series</option>
+                    <option value="podcast">Podcast</option>
+                    <option value="documentary">Dokumenter</option>
+                  </datalist>
+                  <p class="field-error" id="error-type" aria-live="polite"></p>
+                </div>
+
+                <div class="field">
+                  <label for="genre">Genre</label>
+                  <input id="genre" name="genre" type="text" list="genre-options" placeholder="Drama, komedi..." maxlength="100" autocomplete="off" />
+                  <datalist id="genre-options">
+                    <option value="Drama"></option>
+                    <option value="Komedi"></option>
+                    <option value="Action"></option>
+                    <option value="Horor"></option>
+                    <option value="Sci-Fi"></option>
+                    <option value="Dokumenter"></option>
+                    <option value="Romansa"></option>
+                    <option value="Misteri"></option>
+                  </datalist>
+                  <p class="field-error" id="error-genre" aria-live="polite"></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="thumbnail">Cover / gambar <span class="label-optional">(opsional)</span></label>
+                <label class="upload-zone" id="upload-zone" for="thumbnail">
+                  <input class="upload-input" id="thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp" />
+                  <span class="upload-empty" id="upload-empty">
+                    <span class="upload-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m7 9 5-5 5 5"></path><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+                    </span>
+                    <strong>Pilih gambar cover</strong>
+                    <small>PNG, JPG, atau WEBP · maks. 10 MB</small>
+                  </span>
+                  <span class="upload-preview" id="upload-preview" hidden>
+                    <img id="upload-preview-img" alt="Pratinjau cover yang dipilih" />
+                    <span class="upload-preview-info">
+                      <strong id="upload-file-name"></strong>
+                      <small id="upload-file-meta"></small>
+                    </span>
+                    <span class="upload-change">Ganti</span>
+                  </span>
+                </label>
+                <p class="field-hint" id="thumbnail-hint" hidden>Biarkan kosong jika tidak ingin mengganti cover saat ini.</p>
+                <p class="field-error" id="error-thumbnail" aria-live="polite"></p>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary btn-block" type="submit" id="submit-btn">Simpan Konten</button>
+                <button class="btn btn-ghost" type="button" id="cancel-edit-btn" hidden>Batal edit</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel list-panel" aria-labelledby="list-title">
+            <div class="panel-head">
+              <div>
+                <p class="section-kicker">Katalog</p>
+                <h2 id="list-title">Konten yang kamu kelola</h2>
+              </div>
+              <button class="icon-btn" type="button" id="refresh-btn" aria-label="Muat ulang daftar konten" title="Muat ulang">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><path d="M21 3v6h-6"></path></svg>
+              </button>
+            </div>
+
+            <div id="studio-alert" class="alert" role="alert" hidden></div>
+            <div id="studio-list" class="studio-list" aria-live="polite"></div>
+            <nav id="studio-pagination" class="pagination" aria-label="Navigasi halaman konten"></nav>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p>Creator Studio · FlipPlay · Demo Modul 5</p>
+          <div class="footer-links">
+            <a href="/index.html">Kembali ke beranda</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/js/creator.js"></script>
+  </body>
+</html>

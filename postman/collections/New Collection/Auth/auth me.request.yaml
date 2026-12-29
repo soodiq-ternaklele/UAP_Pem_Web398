@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/auth/me
+method: GET
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: json
+  content: ""
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0btr}}"
+order: 4000

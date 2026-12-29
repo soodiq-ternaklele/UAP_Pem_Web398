@@ -1,0 +1,576 @@
+{
+  "info": {
+    "_postman_id": "f11a7c5e-2c0b-4d78-9f5e-0b1f8d6c5a01",
+    "name": "FlipPlay API — Demo Modul 5",
+    "description": "Koleksi request REST API FlipPlay (Laravel 12 + JWT).\n\nCara pakai:\n1. Pastikan backend berjalan di http://127.0.0.1:8000.\n2. Jalankan request \"Login (Creator)\" — test script otomatis menyimpan token ke variabel koleksi `token`.\n3. Jalankan \"Create Content\" — test script otomatis menyimpan `content_id` untuk request Update dan Delete.\n4. Field `thumbnail` pada Create/Update bersifat opsional; pilih file JPG/PNG/WEBP dari komputer Anda bila ingin menguji upload.\n\nVariabel koleksi: `base_url`, `token`, `content_id`.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (User)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const body = pm.response.json();",
+                  "pm.test('Role hasil registrasi selalu user', function () {",
+                  "  pm.expect(body.user.role).to.eql('user');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Peserta Demo\",\n  \"email\": \"peserta.{{$timestamp}}@example.com\",\n  \"password\": \"password123\",\n  \"password_confirmation\": \"password123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Registrasi akun baru. Backend selalu memaksa role = user. Respons 201 berisi data user; respons 422 menampilkan error validasi per field."
+          },
+          "response": []
+        },
+        {
+          "name": "Login (Creator)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.token) {",
+                  "    pm.collectionVariables.set('token', body.token);",
+                  "  }",
+                  "}",
+                  "",
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Token tersimpan di variabel koleksi', function () {",
+                  "  pm.expect(pm.collectionVariables.get('token')).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"kreator@flipplay.com\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Login akun demo creator. Token dari respons otomatis disimpan ke variabel `token` untuk request lain.\n\nUntuk menguji role user, ganti email menjadi demo@flipplay.com (password tetap `password`), login ulang, lalu coba Create Content — hasilnya 403."
+          },
+          "response": []
+        },
+        {
+          "name": "Me (Profil User)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Mengembalikan profil user yang sedang login (butuh token valid)."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        },
+        {
+          "name": "Logout",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('token', '');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Menonaktifkan (blacklist) token saat ini lalu menghapus nilai variabel `token`. Token lama akan mendapat 401 jika dipakai lagi."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contents (Publik)",
+      "item": [
+        {
+          "name": "List Contents",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Respons berisi data dan meta paginasi', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data).to.be.an('array');",
+                  "  pm.expect(body.meta.per_page).to.eql(8);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/contents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contents"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "description": "Opsional: cari pada title, genre, atau type.",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "description": "Opsional: nomor halaman.",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Daftar konten publik dengan paginasi 8 item per halaman. Aktifkan query `search` dan/atau `page` bila perlu."
+          },
+          "response": []
+        },
+        {
+          "name": "Detail Content",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contents",
+                "{{content_id}}"
+              ]
+            },
+            "auth": {
+              "type": "noauth"
+            },
+            "description": "Detail satu konten. `content_id` otomatis terisi setelah menjalankan Create Content, atau isi manual dengan ID yang ada. ID tidak dikenal menghasilkan 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Contents (Creator — butuh role creator)",
+      "item": [
+        {
+          "name": "Create Content (Multipart + Upload Cover)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  if (body.data && body.data.id) {",
+                  "    pm.collectionVariables.set('content_id', String(body.data.id));",
+                  "  }",
+                  "}",
+                  "",
+                  "pm.test('content_id tersimpan untuk Update/Delete', function () {",
+                  "  pm.expect(pm.collectionVariables.get('content_id')).to.be.a('string').and.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Konten Demo Postman {{$timestamp}}",
+                  "type": "text",
+                  "description": "Wajib, unik, maksimal 255 karakter."
+                },
+                {
+                  "key": "type",
+                  "value": "movie",
+                  "type": "text",
+                  "description": "Wajib, maksimal 50 karakter."
+                },
+                {
+                  "key": "genre",
+                  "value": "Drama",
+                  "type": "text",
+                  "description": "Wajib, maksimal 100 karakter."
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": "",
+                  "description": "Opsional: pilih file JPG/JPEG/PNG/WEBP maksimal 10 MB."
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/contents",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contents"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Menambah konten dengan multipart/form-data. Jangan set header Content-Type manual agar boundary multipart diisi otomatis oleh Postman. Field thumbnail opsional; jika diisi, cover disimpan dan URL publiknya dikembalikan di `data.thumbnail`.\n\nRole user akan mendapat 403; tanpa token mendapat 401."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Content (Multipart, _method=PATCH)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text",
+                  "description": "Method spoofing Laravel: request POST diproses sebagai PATCH."
+                },
+                {
+                  "key": "title",
+                  "value": "Konten Demo Postman Diperbarui {{$timestamp}}",
+                  "type": "text",
+                  "description": "Opsional saat update, unik, maksimal 255 karakter."
+                },
+                {
+                  "key": "type",
+                  "value": "movie",
+                  "type": "text",
+                  "description": "Opsional, maksimal 50 karakter."
+                },
+                {
+                  "key": "genre",
+                  "value": "Drama",
+                  "type": "text",
+                  "description": "Opsional, maksimal 100 karakter."
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "src": "",
+                  "description": "Opsional: pilih cover baru. Jika kosong, cover lama dipertahankan."
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contents",
+                "{{content_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Memperbarui konten melalui POST multipart dengan field `_method=PATCH` (pola yang dipakai frontend agar upload file diproses PHP). Jika `thumbnail` tidak dipilih, cover lama dipertahankan. Jika cover baru dipilih, file lama diganti dan dihapus dari storage.\n\nAlternatif tanpa file: kirim PATCH/PUT JSON langsung ke URL yang sama."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Content",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/contents/{{content_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contents",
+                "{{content_id}}"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Menghapus konten berdasarkan `content_id` beserta file cover-nya. Hanya untuk role creator. ID yang sudah dihapus/tidak ada menghasilkan 404."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string",
+      "description": "Base URL API Laravel tanpa garis miring di akhir."
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string",
+      "description": "JWT token; terisi otomatis setelah request Login (Creator) berhasil."
+    },
+    {
+      "key": "content_id",
+      "value": "1",
+      "type": "string",
+      "description": "ID konten untuk Detail/Update/Delete. Terisi otomatis setelah Create Content berhasil; bisa diubah manual."
+    }
+  ]
+}

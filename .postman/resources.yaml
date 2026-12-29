@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: ee8a12b6-29bd-499a-96c3-90a04688e2b7
+
+localResources:
+  collections:
+    - ../FlipPlay.postman_collection.json

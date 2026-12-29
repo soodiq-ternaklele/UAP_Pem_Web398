@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Masuk ke FlipPlay untuk melanjutkan menonton atau mengelola Creator Studio." />
+    <title>Masuk — FlipPlay</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ff5c35'/%3E%3Cpath d='M25 18v28l23-14z' fill='%231b0c06'/%3E%3C/svg%3E" />
+  </head>
+  <body data-page="login">
+    <a class="skip-link" href="#main">Lewati ke konten</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/index.html" aria-label="FlipPlay — beranda">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6L19 12 8 5.2Z"></path></svg>
+          </span>
+          <span class="brand-name">Flip<span>Play</span></span>
+        </a>
+
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a class="nav-link" href="/index.html" data-nav="home">Jelajahi</a>
+          <a class="nav-link hidden" href="/creator-studio.html" id="creator-studio-menu" data-nav="studio">Creator Studio</a>
+        </nav>
+
+        <div class="header-actions" id="header-actions"></div>
+
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="header-actions">
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="auth-shell">
+      <section class="auth-aside" aria-label="Tentang FlipPlay">
+        <div class="auth-aside-inner">
+          <p class="eyebrow eyebrow-dark"><span class="eyebrow-dot"></span>Selamat datang kembali</p>
+          <h2>Layar yang sama,<br /><em>cerita baru.</em></h2>
+          <p class="auth-aside-desc">
+            Masuk untuk melanjutkan katalog FlipPlay.
+          </p>
+          <ul class="feature-list">
+            <li><span class="feature-check">✓</span> Jelajahi konten FlipPlay dari database</li>
+            <li><span class="feature-check">✓</span> Sesi aman dengan token JWT</li>
+            <li><span class="feature-check">✓</span> Hak akses dibedakan: user &amp; creator</li>
+          </ul>
+          
+        </div>
+      </section>
+
+      <section class="auth-panel">
+        <div class="auth-card">
+          <p class="section-kicker">Masuk</p>
+          <h1>Lanjutkan menonton.</h1>
+          <p class="auth-lead">Belum punya akun? <a href="/register.html">Daftar gratis</a></p>
+
+          <div id="login-alert" class="alert" role="alert" hidden></div>
+
+          <form id="login-form" novalidate>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required />
+              <p class="field-error" id="error-email" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="password">Password</label>
+              <div class="input-wrap">
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required />
+                <button class="password-toggle" type="button" data-toggle-password="#password" aria-label="Tampilkan password">Tampilkan</button>
+              </div>
+              <p class="field-error" id="error-password" aria-live="polite"></p>
+            </div>
+
+            <button class="btn btn-primary btn-block" type="submit" id="login-submit">Masuk</button>
+          </form>
+
+          <div class="demo-accounts">
+            <p class="demo-title">Akun demo <span>klik untuk isi otomatis</span></p>
+            <button class="demo-account" type="button" data-email="demo@flipplay.com" data-password="password">
+              <span class="role-badge role-user">User</span>
+              <span class="demo-account-text">
+                <strong>demo@flipplay.com</strong>
+                <small>Jelajahi katalog tanpa Creator Studio</small>
+              </span>
+            </button>
+            <button class="demo-account" type="button" data-email="kreator@flipplay.com" data-password="password">
+              <span class="role-badge role-creator">Creator</span>
+              <span class="demo-account-text">
+                <strong>kreator@flipplay.com</strong>
+                <small>Kelola konten lewat Creator Studio</small>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/js/login.js"></script>
+  </body>
+</html>

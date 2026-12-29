@@ -1,0 +1,20 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/auth/register
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"Demo User\",\r
+
+    \    \"email\": \"demo_baru@flipplay.com\",\r
+
+    \    \"password\": \"Password123!\",\r
+
+    \    \"password_confirmation\": \"Password123!\"\r
+
+    }"
+order: 1000
